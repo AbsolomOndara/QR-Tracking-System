@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR Analytics Dashboard - LAMPART Festival</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="fas fa-qrcode"></i>
+                <h2>QR Analytics</h2>
+            </div>
+            
+            <nav>
+                <ul>
+                    <li class="active"><a href="#"><i class="fas fa-chart-bar"></i> Overview</a></li>
+                    <li><a href="#"><i class="fas fa-users"></i> Visitors</a></li>
+                    <li><a href="#"><i class="fas fa-download"></i> Downloads</a></li>
+                    <li><a href="#"><i class="fas fa-clock"></i> Real-time</a></li>
+                    <li><a href="#"><i class="fas fa-cog"></i> Settings</a></li>
+                </ul>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <div class="qr-generator">
+                    <button id="generateQR">
+                        <i class="fas fa-plus-circle"></i> New QR Code
+                    </button>
+                </div>
+                <p class="server-status">
+                    <i class="fas fa-circle" id="statusIndicator"></i>
+                    <span id="statusText">Connecting...</span>
+                </p>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="dashboard-header">
+                <h1><i class="fas fa-chart-line"></i> QR Code Analytics Dashboard</h1>
+                <div class="time-filter">
+                    <select id="timeRange">
+                        <option value="7">Last 7 days</option>
+                        <option value="30" selected>Last 30 days</option>
+                        <option value="90">Last 90 days</option>
+                        <option value="365">Last year</option>
+                    </select>
+                    <button id="refreshBtn"><i class="fas fa-sync-alt"></i> Refresh</button>
+                </div>
+            </header>
+
+            <!-- Stats Cards -->
+            <section class="stats-grid">
+                <div class="stat-card primary">
+                    <div class="stat-icon">
+                        <i class="fas fa-qrcode"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>Total QR Scans</h3>
+                        <p class="stat-number" id="totalScans">0</p>
+                        <p class="stat-change" id="scanChange">+0% from yesterday</p>
+                    </div>
+                </div>
+                
+                <div class="stat-card success">
+                    <div class="stat-icon">
+                        <i class="fas fa-eye"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>Page Views</h3>
+                        <p class="stat-number" id="pageViews">0</p>
+                        <p class="stat-change" id="viewChange">+0% from yesterday</p>
+                    </div>
+                </div>
+                
+                <div class="stat-card warning">
+                    <div class="stat-icon">
+                        <i class="fas fa-download"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>Downloads</h3>
+                        <p class="stat-number" id="totalDownloads">0</p>
+                        <p class="stat-change" id="downloadChange">+0% from yesterday</p>
+                    </div>
+                </div>
+                
+                <div class="stat-card info">
+                    <div class="stat-icon">
+                        <i class="fas fa-percentage"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>Conversion Rate</h3>
+                        <p class="stat-number" id="conversionRate">0%</p>
+                        <p class="stat-change" id="conversionChange">View to download</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Charts -->
+            <section class="charts-section">
+                <div class="chart-container">
+                    <div class="chart-header">
+                        <h3><i class="fas fa-chart-area"></i> Activity Timeline</h3>
+                        <div class="chart-legend">
+                            <span class="legend-item scan"><i class="fas fa-square"></i> Scans</span>
+                            <span class="legend-item view"><i class="fas fa-square"></i> Views</span>
+                            <span class="legend-item download"><i class="fas fa-square"></i> Downloads</span>
+                        </div>
+                    </div>
+                    <canvas id="timelineChart"></canvas>
+                </div>
+                
+                <div class="chart-container">
+                    <div class="chart-header">
+                        <h3><i class="fas fa-chart-pie"></i> Event Distribution</h3>
+                    </div>
+                    <canvas id="distributionChart"></canvas>
+                </div>
+            </section>
+
+            <!-- Recent Activity & Device Stats -->
+            <section class="detailed-grid">
+                <div class="table-container">
+                    <div class="table-header">
+                        <h3><i class="fas fa-history"></i> Recent Activity</h3>
+                        <button class="export-btn"><i class="fas fa-file-export"></i> Export</button>
+                    </div>
+                    <table id="recentActivity">
+                        <thead>
+                            <tr>
+                                <th>Time</th>
+                                <th>Event</th>
+                                <th>Device</th>
+                                <th>Session</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Will be populated by JavaScript -->
+                            <tr><td colspan="4">Loading activity...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="devices-container">
+                    <div class="devices-header">
+                        <h3><i class="fas fa-laptop"></i> Device Breakdown</h3>
+                    </div>
+                    <div class="devices-list">
+                        <div class="device-item">
+                            <i class="fas fa-desktop"></i>
+                            <span>Desktop</span>
+                            <span class="device-percent" id="desktopPercent">0%</span>
+                        </div>
+                        <div class="device-item">
+                            <i class="fas fa-mobile-alt"></i>
+                            <span>Mobile</span>
+                            <span class="device-percent" id="mobilePercent">0%</span>
+                        </div>
+                        <div class="device-item">
+                            <i class="fas fa-tablet-alt"></i>
+                            <span>Tablet</span>
+                            <span class="device-percent" id="tabletPercent">0%</span>
+                        </div>
+                    </div>
+                    
+                    <div class="conversion-funnel">
+                        <h4>Conversion Funnel</h4>
+                        <div class="funnel-step">
+                            <span class="step-name">QR Scans</span>
+                            <div class="funnel-bar">
+                                <div class="funnel-fill" id="funnelScan" style="width: 100%"></div>
+                            </div>
+                            <span class="step-count" id="countScan">0</span>
+                        </div>
+                        <div class="funnel-step">
+                            <span class="step-name">Page Views</span>
+                            <div class="funnel-bar">
+                                <div class="funnel-fill" id="funnelView" style="width: 0%"></div>
+                            </div>
+                            <span class="step-count" id="countView">0</span>
+                        </div>
+                        <div class="funnel-step">
+                            <span class="step-name">Downloads</span>
+                            <div class="funnel-bar">
+                                <div class="funnel-fill" id="funnelDownload" style="width: 0%"></div>
+                            </div>
+                            <span class="step-count" id="countDownload">0</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- QR Generator Modal -->
+            <div class="modal" id="qrModal">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h3><i class="fas fa-qrcode"></i> Generate New QR Code</h3>
+                        <button class="close-modal">&times;</button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="qr-form">
+                            <div class="form-group">
+                                <label>Destination URL</label>
+                                <input type="url" id="qrUrl" placeholder="https://your-website.com/document" value="https://lampart-short-film-festival-rules-a-three.vercel.app">
+                            </div>
+                            <div class="form-group">
+                                <label>Campaign Name</label>
+                                <input type="text" id="campaignName" placeholder="Festival Rules 2024">
+                            </div>
+                            <div class="form-group">
+                                <label>QR Code Color</label>
+                                <input type="color" id="qrColor" value="#0f3460">
+                            </div>
+                        </div>
+                        <div class="qr-preview">
+                            <div id="qrCodeDisplay"></div>
+                            <p class="qr-instructions">Scan this QR code to track visits and downloads</p>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button class="btn-secondary close-modal">Cancel</button>
+                        <button class="btn-primary" id="generateBtn">Generate QR Code</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="dashboard.js"></script>
+</body>
+</html>

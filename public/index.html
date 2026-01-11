@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LAMPART Short Film Festival - Rules & Regulations</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-film"></i> LAMPART Short Film Festival</h1>
+            <p class="subtitle">Official Rules & Regulations</p>
+            <div class="qr-info">
+                <i class="fas fa-qrcode"></i> QR Code Tracking Enabled
+            </div>
+        </header>
+
+        <main>
+            <div class="document-card">
+                <div class="document-header">
+                    <i class="fas fa-file-word"></i>
+                    <h2>Official Rules Document</h2>
+                </div>
+                
+                <div class="document-info">
+                    <p><strong>Format:</strong> Microsoft Word (.doc)</p>
+                    <p><strong>Size:</strong> 128 KB</p>
+                    <p><strong>Version:</strong> 2.1 (Updated: March 2024)</p>
+                </div>
+
+                <div class="download-section">
+                    <p>Download the complete rules and regulations for the LAMPART Short Film Festival:</p>
+                    
+                    <a href="/lampart-rules.doc" class="download-btn" id="downloadLink">
+                        <i class="fas fa-download"></i> Download Rules Document
+                        <span class="file-info">lampart-rules.doc</span>
+                    </a>
+                    
+                    <div class="tracking-notice">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Download tracking is active. Your visit has been recorded anonymously.</span>
+                    </div>
+                </div>
+
+                <div class="document-content">
+                    <h3><i class="fas fa-list-alt"></i> Document Contents</h3>
+                    <ul>
+                        <li>Eligibility Criteria</li>
+                        <li>Submission Guidelines</li>
+                        <li>Technical Specifications</li>
+                        <li>Judging Process</li>
+                        <li>Awards & Prizes</li>
+                        <li>Copyright Information</li>
+                        <li>Important Deadlines</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="info-section">
+                <h3><i class="fas fa-info-circle"></i> About This Tracking</h3>
+                <p>This page uses anonymous tracking to help us understand how many filmmakers access our rules document. No personal data is collected.</p>
+                
+                <div class="stats-preview">
+                    <div class="stat">
+                        <span class="stat-number" id="liveDownloads">0</span>
+                        <span class="stat-label">Downloads Today</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number" id="totalViews">0</span>
+                        <span class="stat-label">Total Views</span>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>LAMPART Short Film Festival &copy; 2024 | <a href="/dashboard" target="_blank">View Analytics Dashboard</a></p>
+            <p class="footer-note">QR Code: <span id="qrSessionId">Generating session...</span></p>
+        </footer>
+    </div>
+
+    <script src="../frontend/tracking.js"></script>
+    <script>
+        // Update live stats (you can connect this to your API)
+        document.getElementById('downloadLink').addEventListener('click', function() {
+            setTimeout(() => {
+                document.getElementById('liveDownloads').textContent = 
+                    parseInt(document.getElementById('liveDownloads').textContent) + 1;
+            }, 1000);
+        });
+    </script>
+</body>
+</html>
